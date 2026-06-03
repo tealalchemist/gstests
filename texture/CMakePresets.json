@@ -1,0 +1,14 @@
+{
+  "version": 8,
+  "configurePresets": [
+    {
+      "name": "ninja-default",
+      "displayName": "Ninja Default",
+      "binaryDir": "${sourceDir}/out/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "/usr/local/ps2dev/ps2sdk/ps2dev.cmake",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ]
+}
