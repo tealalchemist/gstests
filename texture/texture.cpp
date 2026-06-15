@@ -15,7 +15,7 @@
 
 #include "texture.h"
 
-static void GenerateTexture4(u8* texture, u32 total_bytes)
+static void __attribute__ ((noinline)) GenerateTexture4(u8* texture, u32 total_bytes)
 {
   u32 pixel = 0;
   for (uint i = 0; i < total_bytes; i += 1)
@@ -33,7 +33,7 @@ static void GenerateTexture4(u8* texture, u32 total_bytes)
   }
 }
 
-static void GenerateTexture8(u8* texture, u32 total_bytes)
+static void __attribute__ ((noinline)) GenerateTexture8(u8* texture, u32 total_bytes)
 {
   u32 pixel = 0;
   for (uint i = 0; i < total_bytes; i += 1)
@@ -49,7 +49,7 @@ static void GenerateTexture8(u8* texture, u32 total_bytes)
   }
 }
 
-static void GenerateTexture16(u8* texture, u32 total_bytes)
+static void __attribute__ ((noinline)) GenerateTexture16(u8* texture, u32 total_bytes)
 {
   u32 c = 0;
   for (uint i = 0; i < total_bytes; i += 2)
@@ -66,7 +66,7 @@ static void GenerateTexture16(u8* texture, u32 total_bytes)
   }
 }
 
-static void GenerateTexture24(u8* texture, u32 total_bytes)
+static void __attribute__ ((noinline)) GenerateTexture24(u8* texture, u32 total_bytes)
 {
   u32 c = 0;
   for (uint i = 0; i < total_bytes; i += 3)
@@ -85,7 +85,7 @@ static void GenerateTexture24(u8* texture, u32 total_bytes)
   }
 }
 
-static void GenerateTexture32(u8* texture, u32 total_bytes)
+static void __attribute__ ((noinline)) GenerateTexture32(u8* texture, u32 total_bytes)
 {
   u32 c = 0;
   for (uint i = 0; i < total_bytes; i += 4)
@@ -220,6 +220,12 @@ Texture::~Texture()
   {
     free(m_ptr);
     m_ptr = nullptr;
+  }
+
+  if (m_clut_ptr)
+  {
+    free(m_clut_ptr);
+    m_clut_ptr = nullptr;
   }
 }
 
@@ -395,6 +401,7 @@ void Texture::Generate()
   case GS_PSM_24:
   case GS_PSMZ_24:
     GenerateTexture24(Data(), ByteCount());
+    break;
   case GS_PSM_32:
   case GS_PSMZ_32:
   default:
