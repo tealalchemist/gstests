@@ -13,7 +13,8 @@
 
 #include <algorithm> // std::max
 
-#include "texture.h"
+#include "common/gs.h"
+#include "texture/texture.h"
 
 static void __attribute__ ((noinline)) GenerateTexture4(u8* texture, u32 total_bytes)
 {

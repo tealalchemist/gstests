@@ -6,11 +6,10 @@ add_executable(texture
   main.cpp
   texture.h
   texture.cpp
-  types.h
 )
 
 target_link_libraries(texture PRIVATE
-  kernel dma graph packet draw $<$<BOOL:1>:debug>
+  config common
 )
 
  set_target_properties(texture PROPERTIES SUFFIX ".elf")
